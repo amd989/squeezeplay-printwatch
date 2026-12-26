@@ -24,11 +24,35 @@ or change a print.
 - A Squeezebox Touch. Tested on firmware 9.0.1 only. Other SqueezePlay
   devices (Radio, Controller) are untested, and the screen is laid out for
   the Touch's 480x272 display.
-- A computer with `sh`, `ssh` and `tar`: Linux, macOS, or Windows with Git
-  Bash.
+- For the SSH install, a computer with `sh`, `ssh` and `tar`: Linux, macOS, or
+  Windows with Git Bash.
 - The Touch and the printers on the same network.
 
-## Install
+## Install from the Touch's screen
+
+This needs Lyrion Music Server 9.2 (a build from 2026-11-29 or later). Older
+servers cannot pass the download on to the Touch, so use the SSH install below
+with those.
+
+1. In the music server's web settings, open the plugin settings, find
+   Additional Repositories, and add:
+
+   ```
+   https://amd989.github.io/squeezeplay-printwatch/repo.xml
+   ```
+
+   The server may first ask you to accept the risk of third-party plugins.
+
+2. On the Touch, open Settings > Advanced > Applet Installer. Untick
+   Recommended Applets Only, choose PrintWatch, then Install. The Touch
+   restarts by itself.
+3. Open Settings > Printers > Find printers. Tick your printers, choose Add
+   selected, and enter an API key or login where it asks for one.
+
+Updates and removal are in the same Applet Installer menu. Your printers and
+settings are kept.
+
+## Install over SSH
 
 1. On the Touch, open Settings > Advanced > Remote Login and enable SSH. The
    screen shows the root password and the address to connect to.

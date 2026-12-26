@@ -12,8 +12,10 @@ else, so it can never pause, cancel or change a print.
 
 ## Install
 
-See the [main README](../../README.md#install) for the full steps. In short,
-with SSH key login to the Touch:
+See the
+[main README](https://github.com/amd989/squeezeplay-printwatch#readme) for
+the full steps, including the install from the Touch's own Applet Installer.
+In short, with SSH key login to the Touch:
 
 ```
 sh scripts/deploy.sh --restart root@<touch-ip>

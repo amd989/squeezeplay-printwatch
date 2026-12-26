@@ -4,10 +4,10 @@
 # Writes to dist/:
 #   squeezeplay-printwatch-<version>.tar.gz (.sha256)  for scripts/deploy.sh
 #   site/PrintWatch-<version>.zip, site/repo.xml       for the Applet Installer
-# site/ goes on the gh-pages branch. The zip is served over plain http on
-# purpose: the Touch cannot do https, and only music servers newer than 9.2.0
-# fetch https for it. The installer checks the zip against the SHA-1 in
-# repo.xml, which the server does fetch over https.
+# site/ goes on the gh-pages branch. The Touch cannot do https and GitHub Pages
+# only serves https, so this needs a music server that downloads the zip for
+# the Touch: Lyrion Music Server 9.2 (builds from 2026-11-29). The server finds
+# the zip by its SHA-1, so <sha> is required.
 [ -n "$1" ] || { echo "usage: sh scripts/package.sh <version> [commit]" >&2; exit 2; }
 cd "$(dirname "$0")/.." || exit 1
 VER="$1"; REF="${2:-HEAD}"
@@ -37,7 +37,7 @@ cat > dist/site/repo.xml <<XML
       <desc lang="EN">3D printer status screen: shows running prints on an idle Touch and alerts when one finishes, fails or needs you. Supports Moonraker (Klipper), PrusaLink, OctoPrint and Mariner.</desc>
       <creator>Alejandro Mora</creator>
       <link>https://github.com/amd989/squeezeplay-printwatch</link>
-      <url>http://$SITE/$ZIP</url>
+      <url>https://$SITE/$ZIP</url>
       <sha>$SHA</sha>
     </applet>
   </applets>
