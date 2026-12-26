@@ -1,4 +1,4 @@
-local poller = require("applets.PrintWatch.touchkit.poller")
+local poller = require("applets.PrintWatch.touchkit_poller")
 
 return {
   test_due_and_inflight = function(T)

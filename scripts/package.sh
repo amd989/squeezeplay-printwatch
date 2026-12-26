@@ -19,8 +19,12 @@ git archive --format=tar.gz --prefix="$NAME/" -o "dist/$NAME.tar.gz" "$REF" \
 (cd dist && sha256sum "$NAME.tar.gz" > "$NAME.tar.gz.sha256") || exit 1
 
 # The installer unpacks the zip straight into applets/PrintWatch, so the files
-# sit at its root. It needs an entry for each folder and a file as the last
-# entry; git archive writes both.
+# sit at its root. It crashes on zips with folders ("attempt to call method
+# 'close'"), leaving a half-installed applet, so the applet must stay flat.
+if git ls-tree "$REF:applets/PrintWatch" | grep -q " tree "; then
+  echo "applets/PrintWatch must not have subfolders (Applet Installer bug)" >&2
+  exit 1
+fi
 ZIP="PrintWatch-$VER.zip"
 git archive --format=zip --mtime="$(git log -1 --format=%cI "$REF")" \
   -o "dist/site/$ZIP" "$REF:applets/PrintWatch" || exit 1

@@ -1,4 +1,4 @@
-local mar = require("applets.PrintWatch.backends.mariner")
+local mar = require("applets.PrintWatch.backend_mariner")
 local fx = require("test.fixtures.load")
 local dev = { id = "mariner:192.0.2.59:5000", type = "mariner", host = "192.0.2.59", port = 5000, name = "resin" }
 

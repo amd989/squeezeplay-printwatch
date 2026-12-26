@@ -1,4 +1,4 @@
-local prusa = require("applets.PrintWatch.backends.prusalink")
+local prusa = require("applets.PrintWatch.backend_prusalink")
 local fx = require("test.fixtures.load")
 local dev = { id = "prusalink:192.0.2.94:80", type = "prusalink", host = "192.0.2.94", port = 80,
               name = "mk4", user = "maker", pass = "x" }

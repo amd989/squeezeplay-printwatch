@@ -148,7 +148,7 @@ Touch starts, or when you add it, shows red in the strip and stays silent.
   straight to standby. PrintWatch then reads the last job in Moonraker's
   history: completed shows Done, cancelled shows Cancelled, and an error,
   shutdown or interrupted job shows Failed with "Klipper restarted".
-- The three sounds are short WAV files in `sounds/`. They have their own
+- The three sounds are short WAV files next to the code. They have their own
   sound names, so they play even when the menu click sounds are off. They
   use the Touch's sound effects volume and mix over music.
 

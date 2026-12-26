@@ -1,6 +1,6 @@
 """Write the PrintWatch alert sounds as 16-bit PCM mono 44100 Hz WAV files.
 
-Usage: python tools/make_sounds.py applets/PrintWatch/sounds
+Usage: python tools/make_sounds.py applets/PrintWatch
 
   done.wav       two soft rising tones (chime), about 0.6 s
   attention.wav  three mid beeps, about 0.8 s
@@ -96,7 +96,7 @@ def failed():
 
 
 def main():
-    out = sys.argv[1] if len(sys.argv) > 1 else "applets/PrintWatch/sounds"
+    out = sys.argv[1] if len(sys.argv) > 1 else "applets/PrintWatch"
     os.makedirs(out, exist_ok=True)
     for name, fn in (("done", done), ("attention", attention), ("failed", failed)):
         path = os.path.join(out, name + ".wav")

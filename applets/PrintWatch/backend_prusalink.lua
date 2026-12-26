@@ -2,7 +2,7 @@
 -- with the X-Api-Key header when the printer has an API key, else HTTP
 -- Digest with the username and password.
 local status = require("applets.PrintWatch.status")
-local util = require("applets.PrintWatch.backends.util")
+local util = require("applets.PrintWatch.backend_util")
 
 local M = {}
 M.kind = "fdm"

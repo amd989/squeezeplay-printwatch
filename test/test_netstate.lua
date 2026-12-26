@@ -1,4 +1,4 @@
-local netstate = require("applets.PrintWatch.touchkit.netstate")
+local netstate = require("applets.PrintWatch.touchkit_netstate")
 
 local ROUTE = "Iface\tDestination\tGateway\nwlan0\t00000000\t0101A8C0\n"
 local W = "/sys/class/net/wlan0/carrier"

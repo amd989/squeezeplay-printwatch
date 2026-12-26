@@ -67,12 +67,12 @@ local Surface       = require("jive.ui.Surface")
 local Timer         = require("jive.ui.Timer")
 local Window        = require("jive.ui.Window")
 
-local http          = require("applets.PrintWatch.touchkit.http")
-local poller        = require("applets.PrintWatch.touchkit.poller")
-local netstate      = require("applets.PrintWatch.touchkit.netstate")
-local devicesUtil   = require("applets.PrintWatch.touchkit.devices")
-local fmt           = require("applets.PrintWatch.touchkit.fmt")
-local takeover      = require("applets.PrintWatch.touchkit.takeover")
+local http          = require("applets.PrintWatch.touchkit_http")
+local poller        = require("applets.PrintWatch.touchkit_poller")
+local netstate      = require("applets.PrintWatch.touchkit_netstate")
+local devicesUtil   = require("applets.PrintWatch.touchkit_devices")
+local fmt           = require("applets.PrintWatch.touchkit_fmt")
+local takeover      = require("applets.PrintWatch.touchkit_takeover")
 local setup         = require("applets.PrintWatch.setup")
 
 local status        = require("applets.PrintWatch.status")
@@ -84,10 +84,10 @@ local jiveMain       = jiveMain
 local appletManager  = appletManager
 
 local BACKENDS = {
-	moonraker = require("applets.PrintWatch.backends.moonraker"),
-	prusalink = require("applets.PrintWatch.backends.prusalink"),
-	octoprint = require("applets.PrintWatch.backends.octoprint"),
-	mariner   = require("applets.PrintWatch.backends.mariner"),
+	moonraker = require("applets.PrintWatch.backend_moonraker"),
+	prusalink = require("applets.PrintWatch.backend_prusalink"),
+	octoprint = require("applets.PrintWatch.backend_octoprint"),
+	mariner   = require("applets.PrintWatch.backend_mariner"),
 }
 
 
@@ -700,7 +700,7 @@ end
 
 function _loadSounds(self)
 	for name, file in pairs(SOUND_FILES) do
-		local path = System:findFile("applets/PrintWatch/sounds/" .. file)
+		local path = System:findFile("applets/PrintWatch/" .. file)
 		local ok, err = path and pcall(Framework.loadSound, Framework, name, path, 1)
 		if ok then
 			Framework:enableSound(name, true)

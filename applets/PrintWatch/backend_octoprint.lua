@@ -1,6 +1,6 @@
 -- OctoPrint backend. API key sent as the X-Api-Key header, read-only GETs.
 local status = require("applets.PrintWatch.status")
-local util = require("applets.PrintWatch.backends.util")
+local util = require("applets.PrintWatch.backend_util")
 
 local M = {}
 M.kind = "fdm"

@@ -1,6 +1,6 @@
 -- Moonraker (Klipper) backend. Read-only GETs, no auth.
 local status = require("applets.PrintWatch.status")
-local util = require("applets.PrintWatch.backends.util")
+local util = require("applets.PrintWatch.backend_util")
 
 local M = {}
 M.kind = "fdm"

@@ -1,4 +1,4 @@
-local digest = require("applets.PrintWatch.touchkit.digest")
+local digest = require("applets.PrintWatch.touchkit_digest")
 
 return {
   test_parse = function(T)

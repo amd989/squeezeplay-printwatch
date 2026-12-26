@@ -35,7 +35,7 @@ local Label         = require("jive.ui.Label")
 local Tile          = require("jive.ui.Tile")
 local Window        = require("jive.ui.Window")
 
-local fmt           = require("applets.PrintWatch.touchkit.fmt")
+local fmt           = require("applets.PrintWatch.touchkit_fmt")
 local status        = require("applets.PrintWatch.status")
 local thumbs        = require("applets.PrintWatch.thumbs")
 

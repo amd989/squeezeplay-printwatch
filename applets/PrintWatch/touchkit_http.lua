@@ -15,7 +15,7 @@
 -- host:port run one at a time, so a slow host never pipelines.
 -- A 401 with a Digest challenge is retried once; the challenge is kept per
 -- host:port and sent pre-emptively next time with an incrementing nc.
-local digest = require("applets.PrintWatch.touchkit.digest")
+local digest = require("applets.PrintWatch.touchkit_digest")
 
 local M = {}
 

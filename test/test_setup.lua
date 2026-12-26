@@ -2,10 +2,10 @@
 local setup = require("applets.PrintWatch.setup")
 
 local BACKENDS = {
-  moonraker = require("applets.PrintWatch.backends.moonraker"),
-  prusalink = require("applets.PrintWatch.backends.prusalink"),
-  octoprint = require("applets.PrintWatch.backends.octoprint"),
-  mariner   = require("applets.PrintWatch.backends.mariner"),
+  moonraker = require("applets.PrintWatch.backend_moonraker"),
+  prusalink = require("applets.PrintWatch.backend_prusalink"),
+  octoprint = require("applets.PrintWatch.backend_octoprint"),
+  mariner   = require("applets.PrintWatch.backend_mariner"),
 }
 
 -- a fake http.request: records the options, answers later through `answer`

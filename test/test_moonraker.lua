@@ -1,4 +1,4 @@
-local moon = require("applets.PrintWatch.backends.moonraker")
+local moon = require("applets.PrintWatch.backend_moonraker")
 local fx = require("test.fixtures.load")
 local dev = { id = "moonraker:192.0.2.93:7125", type = "moonraker", host = "192.0.2.93", port = 7125, name = "voron" }
 

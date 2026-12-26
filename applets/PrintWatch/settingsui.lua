@@ -40,9 +40,9 @@ local SimpleMenu        = require("jive.ui.SimpleMenu")
 local Textinput         = require("jive.ui.Textinput")
 local Window            = require("jive.ui.Window")
 
-local devices           = require("applets.PrintWatch.touchkit.devices")
-local http              = require("applets.PrintWatch.touchkit.http")
-local scan              = require("applets.PrintWatch.touchkit.scan")
+local devices           = require("applets.PrintWatch.touchkit_devices")
+local http              = require("applets.PrintWatch.touchkit_http")
+local scan              = require("applets.PrintWatch.touchkit_scan")
 local setup             = require("applets.PrintWatch.setup")
 
 local EVENT_UNUSED      = jive.ui.EVENT_UNUSED

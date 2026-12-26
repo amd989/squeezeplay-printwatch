@@ -1,4 +1,4 @@
-local octo = require("applets.PrintWatch.backends.octoprint")
+local octo = require("applets.PrintWatch.backend_octoprint")
 local fx = require("test.fixtures.load")
 local dev = { id = "octoprint:192.0.2.60:80", type = "octoprint", host = "192.0.2.60", port = 80,
               name = "octo", apikey = "KEY123" }
