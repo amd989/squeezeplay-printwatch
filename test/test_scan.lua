@@ -1,4 +1,4 @@
-local scan = require("touchkit.scan")
+local scan = require("applets.PrintWatch.touchkit.scan")
 
 local function yes(hostname) return function() return { hostname = hostname } end end
 local function no() return nil end

@@ -1,4 +1,4 @@
-local devices = require("touchkit.devices")
+local devices = require("applets.PrintWatch.touchkit.devices")
 
 local function mk3()
   local list = {}

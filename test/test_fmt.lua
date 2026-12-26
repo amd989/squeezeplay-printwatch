@@ -1,4 +1,4 @@
-local fmt = require("touchkit.fmt")
+local fmt = require("applets.PrintWatch.touchkit.fmt")
 
 return {
   test_duration = function(T)

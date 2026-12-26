@@ -83,7 +83,7 @@ Touch's hardware watchdog reboots the device when it is gone. Use `restart`.
 | Path | What |
 |---|---|
 | `applets/PrintWatch/` | the applet |
-| `touchkit/` | shared Lua modules: HTTP, Digest login, polling, network scan |
+| `applets/PrintWatch/touchkit/` | general modules: HTTP, Digest login, polling, network scan |
 | `scripts/` | install, test and developer scripts |
 | `test/` | unit tests and recorded printer replies |
 | `device/`, `docs/` | the Wi-Fi boot fix |

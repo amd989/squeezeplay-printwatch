@@ -1,4 +1,4 @@
-local takeover = require("touchkit.takeover")
+local takeover = require("applets.PrintWatch.touchkit.takeover")
 
 return {
   test_takeover = function(T)

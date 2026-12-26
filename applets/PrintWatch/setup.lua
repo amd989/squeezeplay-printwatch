@@ -1,7 +1,7 @@
 -- Pure helpers for the printer setup screens (settingsui.lua): the scan's
 -- probe list and request adapter, default names, result rows, input checks.
 -- No jive here, so it runs in the unit tests.
-local devices = require("touchkit.devices")
+local devices = require("applets.PrintWatch.touchkit.devices")
 
 local M = {}
 

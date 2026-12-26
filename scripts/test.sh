@@ -14,7 +14,7 @@ if ! $SSH 'test -x /tmp/lua'; then
   cat tls/out/test/lua | $SSH 'cat > /tmp/lua; chmod +x /tmp/lua' || exit 1
 fi
 
-DIRS=""; for d in touchkit applets test; do [ -d "$d" ] && DIRS="$DIRS $d"; done
+DIRS=""; for d in applets test; do [ -d "$d" ] && DIRS="$DIRS $d"; done
 tar cf - $DIRS | $SSH 'rm -rf /tmp/pwtest && mkdir -p /tmp/pwtest && cd /tmp/pwtest && tar xf -' || exit 1
 
 $SSH 'cd /tmp/pwtest && LUA_PATH="" /tmp/lua -e "package.path=\"/tmp/pwtest/?.lua;/usr/share/jive/?.lua;/usr/share/lua/5.1/?.lua;\"..package.path" test/run.lua'

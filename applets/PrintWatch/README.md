@@ -19,8 +19,7 @@ with SSH key login to the Touch:
 sh scripts/deploy.sh --restart root@<touch-ip>
 ```
 
-This copies `applets/PrintWatch` and `touchkit` to the Touch and restarts
-SqueezePlay. Music stops for a few seconds during the restart. Without
+This copies `applets/PrintWatch` to the Touch and restarts SqueezePlay. Music stops for a few seconds during the restart. Without
 `--restart` the files are copied but the running SqueezePlay keeps the old
 code until its next start. Set `TOUCH_HOST=root@<touch-ip>` to leave the
 address out of the commands.
@@ -34,8 +33,7 @@ printers (see Settings below).
 sh scripts/deploy.sh --uninstall --restart root@<touch-ip>
 ```
 
-This removes the applet and the `touchkit` modules and restarts
-SqueezePlay. The settings file is kept. Delete it by hand if you want it
+This removes the applet and restarts SqueezePlay. The settings file is kept. Delete it by hand if you want it
 gone, for example because it holds the PrusaLink password:
 `ssh root@<touch-ip> rm /etc/squeezeplay/userpath/settings/PrintWatch.lua`
 (do this after the restart, or SqueezePlay writes it again).
@@ -45,13 +43,12 @@ gone, for example because it holds the PrusaLink password:
 | What | Where |
 |---|---|
 | The applet | `/usr/share/jive/applets/PrintWatch/` |
-| Shared modules | `/usr/share/lua/5.1/touchkit/` |
 | Settings (printers, credentials, events) | `/etc/squeezeplay/userpath/settings/PrintWatch.lua` |
 | Debug log | `/tmp/printwatch.log` (rotates to `printwatch.log.1` at 512 KB) |
 
 The root filesystem of the Touch is a read-only image with a writable
 overlay (unionfs) on its internal flash, mounted at `/mnt/storage`. The
-applet, the modules and the settings file are written to that overlay, so
+applet and the settings file are written to that overlay, so
 they survive reboots and power cuts. Nothing goes on the SD card. The debug
 log is in `/tmp`, which is in RAM and is cleared at every boot.
 

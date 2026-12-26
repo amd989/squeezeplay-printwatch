@@ -1,6 +1,6 @@
 -- touchkit.http against fake jive classes: a socket that records fetches and a
 -- timer that fires on demand.
-local http = require("touchkit.http")
+local http = require("applets.PrintWatch.touchkit.http")
 
 local function fakes()
   local f = { sockets = {}, fetched = {}, timers = {} }

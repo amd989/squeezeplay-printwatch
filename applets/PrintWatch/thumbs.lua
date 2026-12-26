@@ -130,7 +130,7 @@ function M.get(dev, entry, cb, maxW, maxH, headers)
   end
   pending[key] = { cb }
 
-  local http = require("touchkit.http")
+  local http = require("applets.PrintWatch.touchkit.http")
   local o = M.requestFor(dev, entry.url, headers)
   o.timeout = 10
   http.request(o, function(code, body)
