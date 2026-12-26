@@ -1,0 +1,23 @@
+{
+  "job": {
+    "file": {
+      "name": null,
+      "path": null,
+      "display": null,
+      "origin": null,
+      "size": null,
+      "date": null
+    },
+    "estimatedPrintTime": null,
+    "filament": null,
+    "user": null
+  },
+  "progress": {
+    "completion": null,
+    "filepos": null,
+    "printTime": null,
+    "printTimeLeft": null,
+    "printTimeLeftOrigin": null
+  },
+  "state": "Operational"
+}

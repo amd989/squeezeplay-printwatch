@@ -1,0 +1,9 @@
+{
+  "printer": {
+    "state": "FINISHED",
+    "temp_nozzle": 38.2,
+    "target_nozzle": 0.0,
+    "temp_bed": 31.0,
+    "target_bed": 0.0
+  }
+}

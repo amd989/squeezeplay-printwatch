@@ -1,0 +1,4 @@
+# squeezeplay-tls checkout (test interpreter, optional HTTPS)
+/tls/
+# your own printers for scripts/seed.sh
+/scripts/printers.local

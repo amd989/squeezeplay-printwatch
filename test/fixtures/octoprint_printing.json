@@ -1,0 +1,28 @@
+{
+  "job": {
+    "file": {
+      "name": "whistle_v2.gcode",
+      "path": "models/whistle v2.gcode",
+      "display": "whistle_v2.gcode",
+      "origin": "local",
+      "size": 1468987,
+      "date": 1378847754
+    },
+    "estimatedPrintTime": 8811,
+    "filament": {
+      "tool0": {
+        "length": 810,
+        "volume": 5.36
+      }
+    },
+    "user": "someone"
+  },
+  "progress": {
+    "completion": 42.5,
+    "filepos": 337942,
+    "printTime": 276,
+    "printTimeLeft": 912,
+    "printTimeLeftOrigin": "linear"
+  },
+  "state": "Printing"
+}

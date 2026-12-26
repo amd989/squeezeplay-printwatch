@@ -1,0 +1,97 @@
+#!/bin/sh
+# /etc/init.d/rcS.local on the Squeezebox Touch (SqueezeOS 9.0.1).
+# rcS runs this, if executable, right after "wlan start" and "ifup -a &".
+#
+# Wi-Fi boot keeper. For up to 20 minutes after boot it checks wlan0 every
+# 20 s and nudges it back the same way the Touch's own "connect" screen does:
+#   - not associated and wpa_supplicant idle  -> wpa_cli reassociate (every 60 s)
+#   - associated but no IPv4 on wlan0          -> ifup the "auto wlan0=..." entry
+# It never disconnects, never takes an interface down, and stops as soon as
+# wlan0 is associated with an address. Each boot appends one summary line to
+# /media/mmcblk0p1/wifi-boot.log (if the SD card is mounted); boots where it
+# had to act also get the wpa_supplicant lines from syslog, since /var/log is
+# in RAM and is lost on the next reboot.
+#
+# Why: see docs/touch-wifi-boot.md in the squeezeplay-printwatch repo.
+
+IF=wlan0
+PERSIST_DIR=/media/mmcblk0p1
+PERSIST=$PERSIST_DIR/wifi-boot.log
+CHECKS=60      # 60 x 20 s = 20 min
+INTERVAL=20
+
+log() { /usr/bin/logger -t wifi-boot "$*"; }
+
+wpa_state() {
+	/usr/sbin/wpa_cli -i$IF status 2>/dev/null | sed -n 's/^wpa_state=//p'
+}
+
+ip_addr() {
+	/sbin/ifconfig $IF 2>/dev/null | sed -n 's/.*inet addr:\([0-9.]*\).*/\1/p'
+}
+
+persist() {
+	# $1 = summary line, $2 = 1 to also save the wpa lines from syslog
+	[ -d "$PERSIST_DIR" ] || return
+	if [ -f "$PERSIST" ] && [ `wc -c < "$PERSIST"` -gt 65536 ]; then
+		tail -n 200 "$PERSIST" > "$PERSIST.tmp" && mv "$PERSIST.tmp" "$PERSIST"
+	fi
+	echo "`date` $1" >> "$PERSIST"
+	if [ "$2" = 1 ]; then
+		cat /var/log/messages.0 /var/log/messages 2>/dev/null \
+			| grep -E 'wpa_supplicant|wpa_action|wifi-boot|wlan|CMD_RESP' \
+			| tail -n 60 | sed 's/^/    /' >> "$PERSIST"
+	fi
+	sync
+}
+
+keeper() {
+	sleep 30
+	i=0
+	acted=0
+	while [ $i -lt $CHECKS ]; do
+		state=`wpa_state`
+		ip=`ip_addr`
+
+		if [ "$state" = COMPLETED ] && [ -n "$ip" ]; then
+			log "ok: state=$state ip=$ip after $((30 + i * INTERVAL))s, acted=$acted"
+			persist "ok state=$state ip=$ip t=$((30 + i * INTERVAL))s acted=$acted" $acted
+			return
+		fi
+
+		case "$state" in
+		COMPLETED)
+			# Associated but no address: the boot "ifup -a" did not configure it.
+			auto=`sed -n 's/^auto  *\(wlan0=[^ ]*\).*/\1/p' /etc/network/interfaces | head -n 1`
+			if [ -n "$auto" ] && ! grep -q "^$IF=" /var/run/ifstate 2>/dev/null; then
+				log "associated without address, ifup $auto"
+				/sbin/ifup "$auto"
+				acted=1
+			else
+				log "associated without address, auto='$auto', ifstate=`cat /var/run/ifstate 2>/dev/null | tr '\n' ' '`"
+			fi
+			;;
+		ASSOCIATING|ASSOCIATED|4WAY_HANDSHAKE|GROUP_HANDSHAKE)
+			# In progress, leave it alone.
+			;;
+		*)
+			# DISCONNECTED, INACTIVE, SCANNING or no answer. Give
+			# wpa_supplicant 90 s on its own, then kick it every 60 s.
+			if [ $i -ge 3 ] && [ $((i % 3)) -eq 0 ]; then
+				log "state='$state', wpa_cli reassociate"
+				/usr/sbin/wpa_cli -i$IF reassociate >/dev/null 2>&1
+				acted=1
+			fi
+			;;
+		esac
+
+		i=$((i + 1))
+		sleep $INTERVAL
+	done
+
+	log "gave up after $((30 + CHECKS * INTERVAL))s: state=`wpa_state` ip=`ip_addr`"
+	persist "FAILED state=`wpa_state` ip=`ip_addr` acted=$acted" 1
+}
+
+keeper </dev/null >/dev/null 2>&1 &
+exit 0

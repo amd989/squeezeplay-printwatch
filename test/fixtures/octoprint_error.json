@@ -1,0 +1,21 @@
+{
+  "job": {
+    "file": {
+      "name": "whistle_v2.gcode",
+      "path": "whistle_v2.gcode",
+      "display": "whistle_v2.gcode",
+      "origin": "local",
+      "size": 1468987,
+      "date": 1378847754
+    },
+    "estimatedPrintTime": 8811
+  },
+  "progress": {
+    "completion": 12.0,
+    "filepos": 100000,
+    "printTime": 600,
+    "printTimeLeft": null,
+    "printTimeLeftOrigin": null
+  },
+  "state": "Error: MINTEMP triggered, system stopped!"
+}

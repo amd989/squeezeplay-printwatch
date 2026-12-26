@@ -1,0 +1,16 @@
+{
+  "name": "whistle v2.gcode",
+  "display": "whistle_v2.gcode",
+  "path": "models/whistle v2.gcode",
+  "origin": "local",
+  "type": "machinecode",
+  "typePath": ["machinecode", "gcode"],
+  "size": 1468987,
+  "date": 1378847754,
+  "refs": {
+    "resource": "http://example.com/api/files/local/models/whistle%20v2.gcode",
+    "download": "http://example.com/downloads/files/local/models/whistle%20v2.gcode"
+  },
+  "thumbnail": "plugin/prusaslicerthumbnails/thumbnail/whistle_v2.png?20130911",
+  "thumbnail_src": "prusaslicerthumbnails"
+}

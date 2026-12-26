@@ -1,0 +1,82 @@
+# PrintWatch UI strings
+
+PRINTWATCH_PRINTERS
+	EN	Printers
+
+PRINTWATCH_SETTINGS
+	EN	Printers
+
+PRINTWATCH_NONE
+	EN	No printers configured.
+
+PRINTWATCH_FIND
+	EN	Find printers
+
+PRINTWATCH_ADD_MANUAL
+	EN	Add manually
+
+PRINTWATCH_DEBUG_LOG
+	EN	Debug log
+
+PRINTWATCH_SCANNING
+	EN	Scanning %s/%s
+
+PRINTWATCH_SCAN_DONE
+	EN	Scan done, %s found
+
+PRINTWATCH_SCAN_CANCELLED
+	EN	Scan cancelled, %s found
+
+PRINTWATCH_NO_IP
+	EN	No network address
+
+PRINTWATCH_CANCEL
+	EN	Cancel
+
+PRINTWATCH_SCAN_AGAIN
+	EN	Scan again
+
+PRINTWATCH_ADD_SELECTED
+	EN	Add selected
+
+PRINTWATCH_ASK_USER
+	EN	PrusaLink username, %s
+
+PRINTWATCH_ASK_PASS
+	EN	PrusaLink password, %s
+
+PRINTWATCH_ASK_KEY
+	EN	OctoPrint API key, %s
+
+PRINTWATCH_ASK_PRUSA_KEY
+	EN	PrusaLink API key, %s
+
+PRINTWATCH_ASK_NAME
+	EN	Name, %s
+
+PRINTWATCH_ASK_IP
+	EN	%s IP address
+
+PRINTWATCH_ASK_PORT
+	EN	Port, %s
+
+PRINTWATCH_RENAME
+	EN	Rename
+
+PRINTWATCH_CREDENTIALS
+	EN	Credentials
+
+PRINTWATCH_CLEAR_CREDENTIALS
+	EN	Clear credentials
+
+PRINTWATCH_MOVE_UP
+	EN	Move up
+
+PRINTWATCH_MOVE_DOWN
+	EN	Move down
+
+PRINTWATCH_REMOVE
+	EN	Remove
+
+PRINTWATCH_REMOVE_CONFIRM
+	EN	Remove %s?

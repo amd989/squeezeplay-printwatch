@@ -1,0 +1,6 @@
+# Copy to scripts/printers.local (not tracked) and list your own printers.
+# type host port name
+# type is moonraker, prusalink, octoprint or mariner
+moonraker 192.0.2.20 7125 Voron
+prusalink 192.0.2.21 80 MK4
+mariner 192.0.2.22 5000 Resin

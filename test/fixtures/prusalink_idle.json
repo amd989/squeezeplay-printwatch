@@ -1,0 +1,9 @@
+{
+  "printer": {
+    "state": "IDLE",
+    "temp_nozzle": 24.1,
+    "target_nozzle": 0.0,
+    "temp_bed": 23.5,
+    "target_bed": 0.0
+  }
+}

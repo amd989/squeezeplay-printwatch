@@ -1,0 +1,90 @@
+# squeezeplay-printwatch
+
+PrintWatch turns a Squeezebox Touch into a status screen for your 3D
+printers. When the Touch is idle and a printer is running, it shows a
+picture of the model, percent done, time left and the finish time, with your
+other printers in a strip along the bottom. When a print finishes, fails or
+needs you, the Touch shows it and plays a short sound.
+
+It talks to the printers directly over your own network, with no cloud
+account and no server in between. It only reads: it can never pause, cancel
+or change a print.
+
+## Supported printers
+
+| Type | Used by |
+|---|---|
+| Moonraker | Klipper printers (Fluidd, Mainsail) |
+| PrusaLink | Prusa printers, with an API key or username and password |
+| OctoPrint | anything behind OctoPrint (built from its documentation, not tried against a real server) |
+| Mariner | resin printers |
+
+## Requirements
+
+- A Squeezebox Touch. Tested on firmware 9.0.1 only. Other SqueezePlay
+  devices (Radio, Controller) are untested, and the screen is laid out for
+  the Touch's 480x272 display.
+- A computer with `sh`, `ssh` and `tar`: Linux, macOS, or Windows with Git
+  Bash.
+- The Touch and the printers on the same network.
+
+## Install
+
+1. On the Touch, open Settings > Advanced > Remote Login and enable SSH. The
+   screen shows the root password and the address to connect to.
+2. Set up key login from your computer. The scripts do not ask for a
+   password, so this step is required. If you have no key yet, run
+   `ssh-keygen` first. Then, with your own key file and address:
+
+   ```
+   cat ~/.ssh/id_ed25519.pub | ssh root@<touch-ip> "mkdir -p ~/.ssh && chmod 700 ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"
+   ```
+
+3. Get the code and install it. Music stops for a few seconds while
+   SqueezePlay restarts.
+
+   ```
+   git clone https://github.com/amd989/squeezeplay-printwatch
+   cd squeezeplay-printwatch
+   sh scripts/deploy.sh --restart root@<touch-ip>
+   ```
+
+4. On the Touch, open Settings > Printers > Find printers. Tick your
+   printers, choose Add selected, and enter an API key or login where it
+   asks for one. Use Add manually for a printer the scan misses.
+
+To update, run `git pull` and the same `deploy.sh` command again. Your
+printers and settings are kept.
+
+To remove it:
+
+```
+sh scripts/deploy.sh --uninstall --restart root@<touch-ip>
+```
+
+**Do not stop SqueezePlay by hand** with `/etc/init.d/squeezeplay stop`: the
+Touch's hardware watchdog reboots the device when it is gone. Use `restart`.
+
+## More
+
+- [PrintWatch manual](applets/PrintWatch/README.md): using the screen,
+  settings, alerts, quiet hours, known limits, tests and developer notes.
+- [Touch Wi-Fi after reboot](docs/touch-wifi-boot.md): a fix for a Touch
+  with a static IP that stays offline after a reboot.
+- [squeezeplay-tls](https://github.com/amd989/squeezeplay-tls): HTTPS for
+  SqueezePlay applets. PrintWatch does not need it.
+
+## Layout
+
+| Path | What |
+|---|---|
+| `applets/PrintWatch/` | the applet |
+| `touchkit/` | shared Lua modules: HTTP, Digest login, polling, network scan |
+| `scripts/` | install, test and developer scripts |
+| `test/` | unit tests and recorded printer replies |
+| `device/`, `docs/` | the Wi-Fi boot fix |
+
+## License
+
+MIT, see [LICENSE](LICENSE). Not affiliated with Logitech, Lyrion or any
+printer maker.

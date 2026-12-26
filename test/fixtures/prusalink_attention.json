@@ -1,0 +1,15 @@
+{
+  "job": {
+    "id": 420,
+    "progress": 61.0,
+    "time_remaining": 300,
+    "time_printing": 1200
+  },
+  "printer": {
+    "state": "ATTENTION",
+    "temp_nozzle": 215.0,
+    "target_nozzle": 215.0,
+    "temp_bed": 60.0,
+    "target_bed": 60.0
+  }
+}
