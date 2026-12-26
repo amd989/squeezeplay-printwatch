@@ -2,3 +2,5 @@
 /tls/
 # your own printers for scripts/seed.sh
 /scripts/printers.local
+# release packages from scripts/package.sh
+/dist/

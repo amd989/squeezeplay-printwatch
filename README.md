@@ -40,21 +40,25 @@ or change a print.
    cat ~/.ssh/id_ed25519.pub | ssh root@<touch-ip> "mkdir -p ~/.ssh && chmod 700 ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"
    ```
 
-3. Get the code and install it. Music stops for a few seconds while
+3. Download `squeezeplay-printwatch-<version>.tar.gz` from the
+   [latest release](https://github.com/amd989/squeezeplay-printwatch/releases/latest),
+   unpack it and run the installer. Music stops for a few seconds while
    SqueezePlay restarts.
 
    ```
-   git clone https://github.com/amd989/squeezeplay-printwatch
-   cd squeezeplay-printwatch
+   tar xzf squeezeplay-printwatch-<version>.tar.gz
+   cd squeezeplay-printwatch-<version>
    sh scripts/deploy.sh --restart root@<touch-ip>
    ```
+
+   Or clone this repository and run the same `deploy.sh` command from it.
 
 4. On the Touch, open Settings > Printers > Find printers. Tick your
    printers, choose Add selected, and enter an API key or login where it
    asks for one. Use Add manually for a printer the scan misses.
 
-To update, run `git pull` and the same `deploy.sh` command again. Your
-printers and settings are kept.
+To update, download the new release (or run `git pull` in a clone) and run
+the same `deploy.sh` command again. Your printers and settings are kept.
 
 To remove it:
 
