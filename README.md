@@ -10,6 +10,20 @@ It talks to the printers directly over your own network, with no cloud
 account and no server in between. It only reads: it can never pause, cancel
 or change a print.
 
+<p align="center">
+  <img src="docs/images/printing.png" width="480" alt="PrintWatch on the Touch: a boat model at 42%, 1h 11m left, finishing around 19:24, with three other printers in a strip below">
+</p>
+
+## Screenshots
+
+| | |
+|---|---|
+| <img src="docs/images/done.png" width="400" alt="Green Done screen: a yellow USB-C insert, 19m total, with three other printers in a strip below"><br>Print finished | <img src="docs/images/attention.png" width="400" alt="Amber Needs attention screen: filament runout"><br>Printer needs you |
+| <img src="docs/images/failed.png" width="400" alt="Red Failed screen: thermal runaway"><br>Print failed | <img src="docs/images/add-printer.png" width="400" alt="Add manually menu listing Moonraker, PrusaLink, OctoPrint and Mariner"><br>Adding a printer by hand |
+
+Captured from a real Touch. The finished print is a real one; the boat is
+simulated, to show the other states.
+
 ## Supported printers
 
 | Type | Used by |
