@@ -31,7 +31,7 @@ simulated, to show the other states.
 | Moonraker | Klipper printers (Fluidd, Mainsail) |
 | PrusaLink | Prusa printers, with an API key or username and password |
 | OctoPrint | anything behind OctoPrint (built from its documentation, not tried against a real server) |
-| Mariner | resin printers |
+| [Mariner](https://github.com/amd989/mariner) | resin printers |
 
 ## Requirements
 
