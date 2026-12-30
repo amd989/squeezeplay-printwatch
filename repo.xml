@@ -4,13 +4,13 @@
     <title lang="EN">PrintWatch</title>
   </details>
   <applets>
-    <applet name="PrintWatch" version="0.2.1" target="fab4" minTarget="9.0" maxTarget="*">
+    <applet name="PrintWatch" version="0.2.2" target="fab4" minTarget="9.0" maxTarget="*">
       <title lang="EN">PrintWatch</title>
       <desc lang="EN">3D printer status screen: shows running prints on an idle Touch and alerts when one finishes, fails or needs you. Supports Moonraker (Klipper), PrusaLink, OctoPrint and Mariner.</desc>
       <creator>Alejandro Mora</creator>
       <link>https://github.com/amd989/squeezeplay-printwatch</link>
-      <url>https://amd989.github.io/squeezeplay-printwatch/PrintWatch-0.2.1.zip</url>
-      <sha>8b6903e1c64f59d0e035b277d04808e25fbbe9f3</sha>
+      <url>https://amd989.github.io/squeezeplay-printwatch/PrintWatch-0.2.2.zip</url>
+      <sha>d968f0b69f3afb3b7f645a3d703c571f1282107d</sha>
     </applet>
   </applets>
 </extensions>
