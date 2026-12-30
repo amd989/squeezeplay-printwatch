@@ -19,4 +19,10 @@ return {
     local out = fmt.ellipsize(s, 10)
     T.eq(out, "dr\195\182ssel...")   -- 7 chars + "..." = 10 characters
   end,
+  test_one_line = function(T)
+    T.eq(fmt.oneLine("a\nb"), "a b"); T.eq(fmt.oneLine("a\r\n\n\tb\0c\127d"), "a b c d")
+    T.eq(fmt.oneLine("a\n"), "a"); T.eq(fmt.oneLine("  a  b "), "  a  b ")
+    T.eq(fmt.oneLine("dr\195\182ssel \"x\" \\"), "dr\195\182ssel \"x\" \\")
+    T.eq(fmt.oneLine(nil), nil); T.eq(fmt.oneLine(false), false); T.eq(fmt.oneLine(7), 7)
+  end,
 }

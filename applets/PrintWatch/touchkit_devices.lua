@@ -1,4 +1,8 @@
--- Pure helpers over a device list (an array of device entries).
+-- Pure helpers over a device list (an array of device entries). The list is
+-- kept in the settings, so every string stored in it goes through
+-- fmt.oneLine.
+local fmt = require("applets.PrintWatch.touchkit_fmt")
+
 local M = {}
 
 function M.idFor(type_, host, port)
@@ -20,6 +24,7 @@ end
 -- Returns the entry and whether it was newly added. An existing entry with the
 -- same id is returned untouched.
 function M.add(list, d)
+  for k, v in pairs(d) do d[k] = fmt.oneLine(v) end
   d.id = M.idFor(d.type, d.host, d.port)
   local existing = M.get(list, d.id)
   if existing then return existing, false end
@@ -29,13 +34,14 @@ end
 
 function M.rename(list, id, name)
   local d = M.get(list, id)
-  if d then d.name = name end
+  if d then d.name = fmt.oneLine(name) end
 end
 
+-- A false field clears that credential.
 function M.setCredentials(list, id, fields)
   local d = M.get(list, id)
   if not d then return end
-  for k, v in pairs(fields) do d[k] = v end
+  for k, v in pairs(fields) do d[k] = fmt.oneLine(v) or nil end
 end
 
 function M.remove(list, id)

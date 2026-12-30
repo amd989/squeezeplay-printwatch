@@ -1022,9 +1022,7 @@ end
 function setDeviceCredentials(self, id, fields)
 	local dev = devicesUtil.get(self.devices, id)
 	if not dev then return end
-	for _, k in ipairs({ "user", "pass", "apikey" }) do
-		if fields[k] ~= nil then dev[k] = fields[k] or nil end
-	end
+	devicesUtil.setCredentials(self.devices, id, fields)
 	self:storeSettings()
 	self:_log("settings: credentials " .. ((dev.user or dev.apikey) and "set" or "cleared") .. " for " .. id)
 end

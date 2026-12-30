@@ -1,6 +1,7 @@
 -- End-of-print event rules. Pure logic: no UI, no clock access except through
 -- the `now` values the caller passes in.
 local status = require("applets.PrintWatch.status")
+local fmt = require("applets.PrintWatch.touchkit_fmt")
 
 local M = {}
 
@@ -102,6 +103,11 @@ function Events:observe(deviceId, st, now, unreachableFor, touchOnline)
     end
     return out
   end
+
+  -- What is stored below (job ids, event ids, messages) goes into the
+  -- settings file: one line only.
+  st = { state = st.state, progress = st.progress,
+         jobId = fmt.oneLine(st.jobId), message = fmt.oneLine(st.message) }
 
   -- Device answered (including "unknown"): a lost event for it is over unless
   -- it is in error. Not recorded as dismissed, so a new outage raises again.

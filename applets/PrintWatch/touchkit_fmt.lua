@@ -17,6 +17,17 @@ function M.clock(epoch)
   return os.date("%H:%M", epoch)
 end
 
+-- Text for the settings file, on one line: control characters become a
+-- space (dropped at the end); anything but a string is returned as it is.
+-- SqueezePlay writes a line break in a string as backslash + line break but
+-- reads the file without its line breaks, so one stored line break makes the
+-- whole settings file unreadable.
+function M.oneLine(s)
+  if type(s) ~= "string" then return s end
+  s = string.gsub(s, "%c+$", "")
+  return (string.gsub(s, "%c+", " "))
+end
+
 -- Truncate to at most maxChars UTF-8 characters, ending in "..." when cut.
 function M.ellipsize(s, maxChars)
   local starts = {}

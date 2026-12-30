@@ -42,6 +42,8 @@ return {
     devices.setCredentials(list, id, { apikey = "K", user = "u" })
     local d = devices.get(list, id)
     T.eq(d.apikey, "K"); T.eq(d.user, "u"); T.eq(d.name, "c")
+    devices.setCredentials(list, id, { apikey = false })
+    T.eq(d.apikey, nil, "false clears"); T.eq(d.user, "u")
     devices.setCredentials(list, "missing", { apikey = "Z" })
     T.eq(#list, 3)
   end,

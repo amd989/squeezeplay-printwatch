@@ -1,1 +1,1 @@
-return { "test_fmt", "test_digest", "test_status", "test_moonraker", "test_mariner", "test_prusalink", "test_octoprint", "test_events", "test_poller", "test_netstate", "test_devices", "test_scan", "test_http", "test_hero", "test_thumbs", "test_takeover", "test_setup" }
+return { "test_fmt", "test_digest", "test_status", "test_moonraker", "test_mariner", "test_prusalink", "test_octoprint", "test_events", "test_poller", "test_netstate", "test_devices", "test_scan", "test_http", "test_hero", "test_thumbs", "test_takeover", "test_setup", "test_settings" }
